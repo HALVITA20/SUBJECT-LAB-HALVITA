@@ -1,0 +1,27 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3002,
+    "maxBodyBytes": 65536
+  },
+  "database": {
+    "file": "data/axiom.sqlite"
+  },
+  "model": {
+    "name": "qwen2.5:7b",
+    "baseUrl": "http://127.0.0.1:11434",
+    "timeoutMs": 120000,
+    "numPredict": 260
+  },
+  "experiment": {
+    "maxSubjects": 20,
+    "defaultCandidates": 3
+  },
+  "chat": {
+    "temperature": 0.7,
+    "numPredict": 500,
+    "historyLimit": 20,
+    "memoryLimit": 12,
+    "experienceLimit": 8
+  }
+}

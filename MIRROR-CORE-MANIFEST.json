@@ -1,0 +1,21 @@
+{
+  "module": "MIRROR VORTEX CORE",
+  "version": "1.0.0",
+  "target": "AXIOM-NODE 2.0.0-alpha.1",
+  "build_date": "2026-12-09",
+  "mode": "local-read-only",
+  "database_migration": "additive",
+  "preserves_existing_chat_js": true,
+  "preserves_existing_experiment_trace_events": true,
+  "files": [
+    "server.js",
+    "package.json",
+    "public/chat.html",
+    "public/mirror-vortex.js",
+    "public/mirror-vortex.css",
+    "src/mirror-trace-schema.js",
+    "src/mirror-trace.js",
+    "test/mirror-trace.test.js",
+    "README-MIRROR-CORE-RU.md"
+  ]
+}
