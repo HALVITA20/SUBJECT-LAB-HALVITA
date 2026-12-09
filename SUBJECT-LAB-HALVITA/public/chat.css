@@ -1,0 +1,993 @@
+.chat-page { min-height: 100vh; }
+.chat-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.chat-topbar { min-height: 68px; padding: 12px clamp(16px,3vw,34px); display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line,#252b38); background:rgba(16,19,27,.94); }
+.chat-top-actions { display:flex; align-items:center; gap:14px; }
+.chat-model,.chat-version { color:#7fcea5; font-size:11px; letter-spacing:.1em; font-weight:700; }
+.chat-back { text-decoration:none; }
+.chat-layout { width:min(1500px,100%); margin:0 auto; padding:22px clamp(12px,2vw,28px); display:grid; grid-template-columns:280px minmax(0,1fr); gap:20px; flex:1; min-height:0; }
+.chat-sidebar,.chat-main { border:1px solid var(--line,#252b38); border-radius:14px; background:rgba(21,25,36,.82); min-width:0; }
+.chat-sidebar { padding:16px; display:flex; flex-direction:column; min-height:calc(100vh - 112px); }
+.chat-field { display:grid; gap:8px; color:var(--muted,#929bad); font-size:12px; }
+.chat-field select { width:100%; }
+.chat-sidebar-actions { display:flex; gap:8px; margin:12px 0 20px; }
+.chat-sidebar-actions .primary { flex:1; }
+.chat-list-heading { display:flex; justify-content:space-between; color:var(--muted,#929bad); font-size:10px; letter-spacing:.14em; font-weight:700; padding-bottom:9px; border-bottom:1px solid var(--line,#252b38); }
+.chat-session-list { display:flex; flex-direction:column; gap:6px; overflow:auto; padding:10px 0; flex:1; min-height:100px; }
+.chat-session { width:100%; border:1px solid transparent; background:transparent; color:var(--text,#e6e9ef); text-align:left; border-radius:9px; padding:10px; cursor:pointer; }
+.chat-session:hover,.chat-session.active { background:rgba(115,132,164,.12); border-color:var(--line,#303747); }
+.chat-session strong { display:block; font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-session small { display:block; margin-top:5px; color:var(--muted,#929bad); font-size:10px; }
+.chat-sidebar-bottom { display:grid; gap:7px; padding-top:12px; border-top:1px solid var(--line,#252b38); }
+.chat-sidebar-bottom button { width:100%; }
+.chat-main { display:flex; flex-direction:column; min-height:calc(100vh - 112px); overflow:hidden; }
+.chat-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:22px 24px 16px; border-bottom:1px solid var(--line,#252b38); }
+.chat-heading h1 { margin:5px 0; font-size:22px; }
+.chat-heading p { margin:0; color:var(--muted,#929bad); font-size:12px; }
+.chat-messages { flex:1; overflow:auto; padding:22px clamp(14px,3vw,34px); display:flex; flex-direction:column; gap:14px; min-height:280px; }
+.chat-empty { margin:auto; max-width:360px; color:var(--muted,#929bad); text-align:center; font-size:13px; line-height:1.7; }
+.chat-message { max-width:min(820px,92%); border:1px solid var(--line,#303747); border-radius:12px; padding:12px 14px; line-height:1.6; overflow-wrap:anywhere; }
+.chat-message.user { align-self:flex-end; background:rgba(71,112,171,.14); }
+.chat-message.assistant { align-self:flex-start; background:rgba(37,44,58,.72); }
+.chat-message-head { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:6px; color:var(--muted,#929bad); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.chat-message-content { white-space:pre-wrap; font-size:13px; }
+.chat-message-actions { display:flex; justify-content:flex-end; margin-top:8px; }
+.chat-message-actions button { padding:5px 8px; font-size:10px; }
+.chat-composer { padding:14px clamp(14px,3vw,34px) 18px; border-top:1px solid var(--line,#252b38); background:rgba(13,16,23,.5); }
+.chat-composer textarea { width:100%; min-height:62px; max-height:180px; resize:vertical; background:#0f131c; border:1px solid #303747; border-radius:10px; padding:12px; color:var(--text,#e6e9ef); font:inherit; font-size:13px; }
+.chat-composer-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:9px; color:var(--muted,#929bad); font-size:10px; }
+.chat-composer-footer button { min-width:130px; }
+.context-dialog { width:min(900px,calc(100% - 24px)); max-height:85vh; border:1px solid #3a4355; border-radius:14px; background:#151924; color:#e6e9ef; padding:0; }
+.context-dialog::backdrop { background:rgba(0,0,0,.72); }
+.context-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 20px; border-bottom:1px solid #303747; }
+.context-dialog-head h2 { margin:5px 0 0; font-size:18px; }
+.context-content { padding:18px 20px; overflow:auto; max-height:calc(85vh - 75px); }
+.context-block { margin-bottom:16px; }
+.context-block h3 { font-size:12px; color:#8dc9a8; letter-spacing:.08em; }
+.context-block pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:320px; overflow:auto; background:#0d1119; border:1px solid #303747; border-radius:8px; padding:12px; color:#d5dbe6; font-size:11px; line-height:1.5; }
+.context-counts { display:flex; flex-wrap:wrap; gap:8px; }
+.context-counts span { padding:6px 9px; border:1px solid #303747; border-radius:20px; color:#b5c1d4; font-size:11px; }
+.chat-toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#202838; color:#f1f4f9; padding:10px 14px; border:1px solid #3a465b; border-radius:9px; z-index:20; }
+.danger { color:#e59b9b !important; }
+@media (max-width:850px) { .chat-layout { grid-template-columns:1fr; } .chat-sidebar { min-height:0; } .chat-session-list { max-height:180px; } .chat-main { min-height:65vh; } }
+@media (max-width:520px) { .chat-topbar { align-items:flex-start; } .chat-top-actions { flex-direction:column; align-items:flex-end; gap:6px; } .chat-version { display:none; } .chat-heading { padding:16px; } .chat-heading h1 { font-size:18px; } .chat-composer-footer { align-items:flex-end; } .chat-composer-footer span { max-width:180px; line-height:1.4; } .chat-composer-footer button { min-width:110px; } }
+
+.chat-back { text-decoration:none; }
+/* ============================================================
+   HALVITA POLISH PACK — только визуал. Удаляется без последствий.
+   ============================================================ */
+
+/* кастомный selection */
+::selection { background: rgba(185, 242, 124, 0.3); color: #fff; }
+
+/* плавный скролл */
+html { scroll-behavior: smooth; }
+
+/* красивый focus-ring */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* --- скелетоны карточек --- */
+.subject-card.skeleton,
+.chat-session.skeleton {
+  pointer-events: none;
+  position: relative;
+  overflow: hidden;
+}
+.subject-card.skeleton::before,
+.chat-session.skeleton::before {
+  content: '';
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,
+    rgba(124, 201, 189, 0.04),
+    rgba(124, 201, 189, 0.18),
+    rgba(124, 201, 189, 0.04));
+  background-size: 200% 100%;
+  animation: sk-sweep 1.4s linear infinite;
+  box-shadow:
+    0 28px 0 -6px rgba(124, 201, 189, 0.06),
+    0 56px 0 -6px rgba(124, 201, 189, 0.04);
+}
+.chat-session.skeleton { min-height: 48px; }
+@keyframes sk-sweep {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* --- live-индикатор стрима в шапке чата --- */
+body.streaming .chat-main { position: relative; }
+body.streaming .chat-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  background-size: 200% 100%;
+  animation: stream-line 1.2s linear infinite;
+}
+@keyframes stream-line {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* --- статус модели: цвет по классу --- */
+#chatModelStatus.state-ready   { color: #7fcea5; }
+#chatModelStatus.state-partial { color: #c69b56; }
+#chatModelStatus.state-error   { color: #ff8b8b; }
+
+/* --- время ответа под сообщением --- */
+.chat-message-meta {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* --- плавное появление сообщений --- */
+.chat-message { animation: msg-in 0.22s ease-out; }
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- кнопка «вверх» в чате --- */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(21, 25, 36, 0.9);
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.scroll-top-btn:hover {
+  background: var(--accent);
+  color: #10150c;
+  box-shadow: 0 0 24px rgba(185, 242, 124, 0.4);
+}
+.scroll-top-btn.visible { display: flex; }
+
+/* --- busy-индикатор на кнопках --- */
+button.busy {
+  opacity: 0.7;
+  pointer-events: none;
+  position: relative;
+}
+button.busy::after {
+  content: '';
+  position: absolute;
+  right: 10px; top: 50%;
+  width: 10px; height: 10px;
+  margin-top: -5px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* --- toast: кликабельный, с × --- */
+.toast { pointer-events: auto; cursor: pointer; }
+.toast::after {
+  content: ' ×';
+  margin-left: 8px;
+  opacity: 0.55;
+  font-size: 15px;
+}
+.toast:hover::after { opacity: 1; }
+
+/* --- плавная активная сессия --- */
+.chat-session { transition: all 0.15s ease; }
+.chat-session.active {
+  border-left: 2px solid var(--accent);
+  background: rgba(185, 242, 124, 0.06);
+}
+
+/* --- контекст: подсветка активного кода --- */
+.code-panel { position: relative; }
+.code-panel::before {
+  content: 'PROMPT';
+  position: absolute;
+  top: 8px; right: 12px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(185, 242, 124, 0.35);
+  pointer-events: none;
+}
+
+/* ============================================================
+   HALVITA CHAT REELS PACK v1 — визуальный слой для чата.
+   ============================================================ */
+
+/* ---- 1. HUD-уголки на композере ---- */
+.chat-composer { position: relative; }
+.chat-composer::before,
+.chat-composer::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: rgba(185,242,124,0.4);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+.chat-composer::before {
+  top: 8px; left: 8px;
+  border-width: 1px 0 0 1px;
+}
+.chat-composer::after {
+  top: 8px; right: 8px;
+  border-width: 1px 1px 0 0;
+}
+.chat-composer:focus-within::before,
+.chat-composer:focus-within::after {
+  border-color: var(--reels-neon, #b9f27c);
+  box-shadow: 0 0 12px rgba(185,242,124,0.4);
+}
+
+/* ---- 2. Скан-линия в заголовке чата ---- */
+.chat-heading { position: relative; }
+.chat-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 24px; right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124,201,189,0.4), transparent);
+  background-size: 200% 100%;
+  animation: headingScan 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes headingScan {
+  0%   { background-position: -200% 0; opacity: 0.3; }
+  50%  { opacity: 0.8; }
+  100% { background-position: 200% 0; opacity: 0.3; }
+}
+
+/* ---- 3. Гистограмма сессий в сайдбаре ---- */
+.chat-session-graph {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  margin: 8px 0 12px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line, #252b38);
+}
+.chat-session-graph span {
+  flex: 1;
+  background: linear-gradient(180deg, rgba(185,242,124,0.2), rgba(185,242,124,0.6));
+  border-radius: 1px 1px 0 0;
+  min-height: 2px;
+  transition: all 0.4s ease;
+}
+.chat-session-graph span:hover {
+  background: linear-gradient(180deg, rgba(124,201,189,0.5), var(--reels-neon, #b9f27c));
+  box-shadow: 0 0 8px rgba(185,242,124,0.6);
+}
+
+/* ---- 4. Пульс на активной сессии ---- */
+.chat-session.active {
+  position: relative;
+  animation: sessionGlow 2.4s ease-in-out infinite;
+}
+@keyframes sessionGlow {
+  0%, 100% { box-shadow: inset 2px 0 0 rgba(185,242,124,0.4); }
+  50%      { box-shadow: inset 2px 0 0 rgba(185,242,124,0.95), inset 20px 0 20px -20px rgba(185,242,124,0.35); }
+}
+
+/* ---- 5. Счётчик символов под композером ---- */
+.chat-char-count {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font: 9px var(--mono, monospace);
+  color: var(--muted, #929bad);
+  letter-spacing: 0.05em;
+}
+.chat-char-bar {
+  width: 80px;
+  height: 2px;
+  background: rgba(124,201,189,0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.chat-char-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--reels-neon, #b9f27c), var(--reels-cyan, #7cc9bd));
+  transition: width 0.2s ease;
+}
+.chat-char-fill.warn   { background: #ffaa33; }
+.chat-char-fill.danger { background: #ff5544; }
+
+/* ---- 6. Орб в фоне чата ---- */
+.chat-page { position: relative; overflow-x: hidden; }
+.chat-page::before {
+  content: '';
+  position: fixed;
+  top: -150px; right: -150px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185,242,124,0.18), transparent 60%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  animation: chatOrb 20s ease-in-out infinite;
+}
+@keyframes chatOrb {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-50px, 50px); }
+}
+
+/* ---- 7. Неоновая точка в метаданных сообщения ---- */
+.chat-message-meta { position: relative; padding-left: 12px; }
+.chat-message-meta::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 6px; height: 1px;
+  background: var(--reels-neon, #b9f27c);
+  box-shadow: 0 0 4px var(--reels-neon, #b9f27c);
+}
+
+/* ---- 8. Радар-обводка во время стрима ---- */
+.chat-message[data-streaming] { position: relative; }
+.chat-message[data-streaming]::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg,
+    transparent, rgba(185,242,124,0.5), rgba(124,201,189,0.5), transparent);
+  background-size: 200% 100%;
+  animation: streamBorder 1.6s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes streamBorder {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- 9. Уважение к reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .chat-session.active,
+  .chat-heading::after,
+  .chat-page::before,
+  .chat-message[data-streaming]::before {
+    animation: none !important;
+  }
+}
+
+
+
+/* ============================================================
+   HALVITA TTS PACK v1 — кнопка озвучки + индикатор чтения.
+   Удаляется без последствий, если убрать весь блок.
+   ============================================================ */
+
+/* ---- 1. Кнопка TTS в top-actions ---- */
+.tts-btn {
+  background: rgba(21, 25, 36, 0.9);
+  border: 1px solid var(--line, #273142);
+  color: var(--muted, #929bad);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+  min-width: 34px;
+  text-align: center;
+}
+.tts-btn:hover:not(:disabled) {
+  border-color: var(--accent2, #7cc9bd);
+  color: var(--accent2, #7cc9bd);
+}
+.tts-btn.active {
+  border-color: var(--accent, #b9f27c);
+  color: var(--accent, #b9f27c);
+  box-shadow: 0 0 12px rgba(185, 242, 124, 0.25);
+}
+.tts-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.tts-btn.speaking {
+  animation: ttsBtnPulse 1s ease-in-out infinite;
+}
+@keyframes ttsBtnPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(185, 242, 124, 0.3); }
+  50%      { box-shadow: 0 0 20px rgba(185, 242, 124, 0.7), 0 0 4px rgba(185, 242, 124, 1); }
+}
+
+/* ---- 2. Индикатор на сообщении, которое читается ---- */
+.chat-message.speaking {
+  position: relative;
+}
+.chat-message.speaking::after {
+  content: '▶';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 10px;
+  color: var(--accent, #b9f27c);
+  animation: ttsPlayMark 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes ttsPlayMark {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+/* ---- 3. Мобильный размер ---- */
+@media (max-width: 520px) {
+  .tts-btn {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ---- 4. Уважение к reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .tts-btn.speaking,
+  .chat-message.speaking::after {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   HALVITA AMBIENT PACK v1 — фишки для чата.
+   Только новые классы и псевдо-элементы. Ничего не переопределяем.
+   ============================================================ */
+
+/* ---- 0. Базовое: мигающий курсор ---- */
+@keyframes hb-cursor-blink { 50% { opacity: 0; } }
+
+/* ---- 1. Мигающий курсор в пустом чате ---- */
+.chat-empty::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--reels-neon, #b9f27c);
+  text-shadow: 0 0 6px var(--reels-neon, #b9f27c);
+  animation: hb-cursor-blink 0.9s steps(1) infinite;
+  vertical-align: middle;
+}
+
+/* ---- 2. Курсор внутри пустого пузыря пока модель думает ---- */
+.chat-message[data-streaming] .chat-message-content:empty::after {
+  content: '▍';
+  display: inline-block;
+  color: var(--reels-neon, #b9f27c);
+  text-shadow: 0 0 6px var(--reels-neon, #b9f27c);
+  animation: hb-cursor-blink 0.9s steps(1) infinite;
+}
+
+/* ---- 3. Пульсирующая точка рядом с #chatTitle во время стрима ---- */
+body.streaming #chatTitle::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--reels-neon, #b9f27c);
+  box-shadow: 0 0 10px var(--reels-neon, #b9f27c);
+  vertical-align: middle;
+  animation: hb-stream-dot 1s ease-in-out infinite;
+}
+@keyframes hb-stream-dot {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50%      { opacity: 1;   transform: scale(1.2); }
+}
+
+/* ---- 4. Статус-дот у #chatModelStatus ---- */
+#chatModelStatus::before {
+  content: '●';
+  margin-right: 6px;
+  font-size: 9px;
+  opacity: 0.8;
+  vertical-align: middle;
+  display: inline-block;
+  animation: hb-status-blink 2s ease-in-out infinite;
+}
+#chatModelStatus.state-ready::before   { color: #7fcea5; text-shadow: 0 0 6px #7fcea5; }
+#chatModelStatus.state-partial::before { color: #c69b56; text-shadow: 0 0 6px #c69b56; animation: none; }
+#chatModelStatus.state-error::before   { color: #ff8b8b; text-shadow: 0 0 6px #ff8b8b; animation: none; }
+@keyframes hb-status-blink {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+/* ---- 5. Мини-бар сообщений на каждой сессии ---- */
+.chat-session { position: relative; }
+.session-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--reels-neon, #b9f27c), var(--reels-cyan, #7cc9bd));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.45;
+  transition: transform 0.4s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+.chat-session.active .session-bar,
+.chat-session:hover .session-bar {
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(185, 242, 124, 0.5);
+}
+
+/* ---- 6. Оверлей «?» со списком горячих клавиш ---- */
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  animation: hb-help-fade 0.2s ease-out;
+}
+.help-overlay.show { display: flex; }
+@keyframes hb-help-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.help-panel {
+  width: min(520px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid #3a4355;
+  border-radius: 14px;
+  background: #151924;
+  color: #e6e9ef;
+  box-shadow: 0 0 0 1px rgba(185, 242, 124, 0.08), 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: hb-help-in 0.22s ease-out;
+}
+@keyframes hb-help-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #303747;
+}
+.help-eyebrow {
+  font: 10px var(--mono, monospace);
+  letter-spacing: 0.18em;
+  color: #8dc9a8;
+}
+.help-close {
+  background: transparent;
+  border: 1px solid #273142;
+  color: #929bad;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+.help-close:hover {
+  border-color: #7cc9bd;
+  color: #7cc9bd;
+}
+.help-list {
+  padding: 16px 20px 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: #d5dbe6;
+}
+.help-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.help-list kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 3px 7px;
+  border: 1px solid #303747;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #0d1119;
+  color: #b9f27c;
+  font: 11px var(--mono, monospace);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.help-list .help-hint {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #303747;
+  color: #929bad;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* ---- 7. Уважение к prefers-reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .chat-empty::after,
+  .chat-message[data-streaming] .chat-message-content:empty::after,
+  body.streaming #chatTitle::after,
+  #chatModelStatus::before,
+  .help-overlay,
+  .help-panel {
+    animation: none !important;
+  }
+}
+
+/* ---- 8. Мобильная адаптация ---- */
+@media (max-width: 520px) {
+  .help-list { font-size: 12px; }
+  .help-list kbd { min-width: 20px; padding: 2px 5px; }
+}
+
+
+/* =========================================================
+   HALVITA CHAT — VISUAL EVOLUTION v3
+   Только CSS. Существующая HTML/JS-логика не меняется.
+   ========================================================= */
+
+.chat-page {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(30, 124, 165, .15), transparent 38%),
+    radial-gradient(ellipse at 92% 78%, rgba(66, 83, 163, .13), transparent 36%),
+    #090e17;
+  color: #e8f1fa;
+}
+
+.chat-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9, 14, 23, .88);
+  border-bottom-color: rgba(98, 217, 239, .18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.chat-topbar .brand-mark {
+  color: #62d9ef;
+  text-shadow: 0 0 18px rgba(98, 217, 239, .5);
+}
+
+.chat-model {
+  color: #8ce5bb;
+  text-shadow: 0 0 14px rgba(140, 229, 187, .2);
+}
+
+.chat-layout {
+  width: min(1580px, 100%);
+  gap: 18px;
+}
+
+.chat-sidebar,
+.chat-main {
+  background:
+    linear-gradient(145deg, rgba(24, 35, 51, .91), rgba(13, 19, 30, .96));
+  border: 1px solid rgba(112, 160, 196, .2);
+  border-radius: 17px;
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, .2),
+    inset 0 1px rgba(255, 255, 255, .025);
+}
+
+.chat-sidebar {
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-sidebar::before,
+.chat-main::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  height: 1px;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  background: linear-gradient(90deg, transparent, rgba(98, 217, 239, .4), transparent);
+}
+
+.chat-main {
+  position: relative;
+}
+
+.chat-list-heading {
+  color: #91a9c1;
+  letter-spacing: .17em;
+}
+
+.chat-session {
+  border-radius: 11px;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.chat-session:hover {
+  transform: translateX(2px);
+  background: rgba(98, 217, 239, .07);
+  border-color: rgba(98, 217, 239, .19);
+}
+
+.chat-session.active {
+  background: linear-gradient(100deg, rgba(58, 158, 194, .17), rgba(91, 117, 184, .10));
+  border-color: rgba(98, 217, 239, .32);
+  box-shadow: inset 3px 0 #62d9ef;
+}
+
+.chat-session strong {
+  color: #e6f2fb;
+}
+
+.chat-session small {
+  color: #8297ad;
+}
+
+.chat-heading {
+  background: linear-gradient(110deg, rgba(41, 90, 119, .09), transparent 65%);
+  border-bottom-color: rgba(112, 160, 196, .17);
+}
+
+.chat-heading .eyebrow {
+  color: #62cde4;
+  letter-spacing: .18em;
+}
+
+.chat-heading h1 {
+  color: #edf7ff;
+  letter-spacing: -.025em;
+  text-shadow: 0 0 24px rgba(98, 217, 239, .1);
+}
+
+.chat-version {
+  padding: 8px 11px;
+  border: 1px solid rgba(140, 229, 187, .2);
+  border-radius: 7px;
+  background: rgba(70, 155, 119, .07);
+}
+
+.chat-messages {
+  background-image:
+    radial-gradient(rgba(111, 160, 194, .12) .7px, transparent .7px);
+  background-size: 23px 23px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(98, 217, 239, .28) transparent;
+}
+
+.chat-message {
+  position: relative;
+  max-width: min(850px, 90%);
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+  animation: hvChatAppear .24s ease-out both;
+}
+
+.chat-message.user {
+  background: linear-gradient(140deg, rgba(38, 100, 153, .31), rgba(30, 65, 107, .22));
+  border-color: rgba(105, 169, 231, .28);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant {
+  background: linear-gradient(140deg, rgba(30, 48, 65, .88), rgba(22, 31, 45, .92));
+  border-color: rgba(98, 217, 239, .2);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-message.assistant .chat-message-head span:first-child {
+  color: #80d8e9;
+}
+
+.chat-message.user .chat-message-head span:first-child {
+  color: #9dc3ff;
+}
+
+.chat-message-head {
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(145, 169, 193, .1);
+  letter-spacing: .12em;
+}
+
+.chat-message-content {
+  color: #e3edf7;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.chat-message-actions button {
+  border-radius: 7px;
+  letter-spacing: .07em;
+  font-size: 9px;
+}
+
+.chat-composer {
+  background: rgba(8, 13, 22, .82);
+  border-top-color: rgba(98, 217, 239, .18);
+  backdrop-filter: blur(14px);
+}
+
+.chat-composer textarea {
+  min-height: 72px;
+  border-color: rgba(112, 160, 196, .24);
+  border-radius: 12px;
+  background: rgba(15, 23, 36, .96);
+  line-height: 1.65;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.chat-composer textarea:focus {
+  outline: none;
+  border-color: rgba(98, 217, 239, .65);
+  box-shadow:
+    0 0 0 3px rgba(98, 217, 239, .08),
+    0 0 24px rgba(98, 217, 239, .07);
+}
+
+.chat-composer-footer {
+  color: #8194aa;
+}
+
+.chat-composer-footer button {
+  min-height: 40px;
+  border-radius: 9px;
+  letter-spacing: .1em;
+}
+
+.chat-composer-footer button:not(:disabled):hover {
+  box-shadow: 0 0 24px rgba(98, 217, 239, .19);
+}
+
+.chat-sidebar button,
+.chat-back,
+.chat-message-actions button {
+  transition: all .2s ease;
+}
+
+.chat-sidebar button:focus-visible,
+.chat-back:focus-visible,
+.chat-message-actions button:focus-visible,
+.chat-composer button:focus-visible {
+  outline: 2px solid #62d9ef;
+  outline-offset: 3px;
+}
+
+.context-dialog {
+  background: #101a28;
+  border-color: rgba(98, 217, 239, .28);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, .55);
+}
+
+.context-dialog-head {
+  background: linear-gradient(100deg, rgba(42, 116, 145, .15), transparent);
+}
+
+.context-block h3 {
+  color: #80d8e9;
+}
+
+.context-block pre {
+  background: #0a111c;
+  border-color: rgba(112, 160, 196, .2);
+  line-height: 1.65;
+}
+
+.context-counts span {
+  border-color: rgba(98, 217, 239, .2);
+  background: rgba(98, 217, 239, .045);
+}
+
+.chat-toast {
+  background: rgba(17, 31, 46, .96);
+  border-color: rgba(98, 217, 239, .35);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(12px);
+}
+
+.chat-session:focus-visible,
+.chat-sidebar button:focus-visible,
+.chat-composer textarea:focus-visible {
+  outline: 2px solid #62d9ef;
+  outline-offset: 2px;
+}
+
+@keyframes hvChatAppear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 850px) {
+  .chat-layout {
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .chat-sidebar,
+  .chat-main {
+    border-radius: 13px;
+  }
+
+  .chat-sidebar {
+    max-height: 420px;
+  }
+
+  .chat-main {
+    min-height: 68vh;
+  }
+}
+
+@media (max-width: 520px) {
+  .chat-topbar {
+    padding: 11px 13px;
+  }
+
+  .chat-layout {
+    padding: 9px;
+  }
+
+  .chat-heading {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .chat-message {
+    max-width: 96%;
+    padding: 11px 12px;
+  }
+
+  .chat-message-content {
+    font-size: 13px;
+  }
+
+  .chat-composer {
+    padding: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-message {
+    animation: none !important;
+  }
+
+  .chat-session,
+  .chat-sidebar button,
+  .chat-back {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,695 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>AXIOM-NODE 2.0 — Subject Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/home-matrix.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">◇</span>
+        <span>
+          <b>HALVITA LAB</b>
+          <small>AXIOM-NODE / SUBJECT LAB</small>
+        </span>
+      </a>
+      <div class="server-state">
+        <i id="serverDot" class="dot"></i>
+        <span id="serverText">ПОДКЛЮЧЕНИЕ…</span>
+        <span class="version">2.0.0-ALPHA.1</span>
+      </div>
+    </header>
+
+    <!-- HALVITA IDENTITY / SUBJECT LAB HERO v2 -->
+    <section class="hero hv-hero">
+      <div class="hv-hero-layout">
+
+        <aside class="hv-identity">
+          <div class="hv-identity-top">
+            <span class="hv-label">HALVITA / IDENTITY</span>
+            <span class="hv-index">RESEARCH NODE 02</span>
+          </div>
+
+          <div class="hv-hexagon">
+            <div class="hv-hex-glow"></div>
+            <div class="hv-scanline"></div>
+
+            <svg class="hv-hex-svg" viewBox="0 0 280 280"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="HALVITA geometric hexagonal symbol">
+              <defs>
+                <linearGradient id="hvGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8ce7dc"/>
+                  <stop offset="52%" stop-color="#61b9c9"/>
+                  <stop offset="100%" stop-color="#c5f58b"/>
+                </linearGradient>
+                <linearGradient id="hvLine" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#61b9c9" stop-opacity=".08"/>
+                  <stop offset="50%" stop-color="#a8f4dc" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#c5f58b" stop-opacity=".15"/>
+                </linearGradient>
+                <radialGradient id="hvCore">
+                  <stop offset="0%" stop-color="#c5f58b" stop-opacity=".28"/>
+                  <stop offset="55%" stop-color="#61b9c9" stop-opacity=".12"/>
+                  <stop offset="100%" stop-color="#61b9c9" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="hvBlur">
+                  <feGaussianBlur stdDeviation="5"/>
+                </filter>
+              </defs>
+
+              <circle cx="140" cy="140" r="118" fill="url(#hvCore)"/>
+
+              <g class="hv-orbit hv-orbit-a">
+                <polygon points="140,8 254,74 254,206 140,272 26,206 26,74"
+                         fill="none" stroke="#70c9d0" stroke-width="1"
+                         stroke-dasharray="3 8" opacity=".8"/>
+                <circle cx="140" cy="8" r="3" fill="#c5f58b"/>
+                <circle cx="254" cy="206" r="3" fill="#8ce7dc"/>
+                <circle cx="26" cy="74" r="3" fill="#8ce7dc"/>
+              </g>
+
+              <g class="hv-orbit hv-orbit-b">
+                <polygon points="140,27 237,83 237,197 140,253 43,197 43,83"
+                         fill="none" stroke="url(#hvGradient)" stroke-width="1.5"/>
+                <path d="M140 27V50 M237 83L217 95 M237 197L217 185
+                         M140 253V230 M43 197L63 185 M43 83L63 95"
+                      stroke="url(#hvLine)" stroke-width="2" fill="none"/>
+              </g>
+
+              <g class="hv-orbit hv-orbit-c">
+                <circle cx="140" cy="140" r="91" fill="none"
+                        stroke="#76cbd0" stroke-width=".7"
+                        stroke-dasharray="2 7" opacity=".55"/>
+                <path d="M140 49V67 M231 140H213 M140 231V213 M49 140H67"
+                      stroke="#c5f58b" stroke-width="1.5" opacity=".75"/>
+              </g>
+
+              <polygon points="140,61 208,100 208,180 140,219 72,180 72,100"
+                       fill="#76cbd0" fill-opacity=".035"
+                       stroke="#8ce7dc" stroke-opacity=".7" stroke-width="1.2"/>
+
+              <path d="M140 61L140 91 M208 100L182 115 M208 180L182 165
+                       M140 219L140 189 M72 180L98 165 M72 100L98 115"
+                    fill="none" stroke="#baf28e" stroke-width="1"
+                    stroke-opacity=".48"/>
+
+              <circle cx="140" cy="140" r="51" fill="#8ce7dc"
+                      fill-opacity=".035" stroke="url(#hvGradient)"
+                      stroke-width="1.4"/>
+
+              <circle cx="140" cy="140" r="42" fill="none"
+                      stroke="#8ce7dc" stroke-opacity=".35"
+                      stroke-dasharray="2 5"/>
+
+              <path d="M140 106L169 140L140 174L111 140Z"
+                    fill="#8ce7dc" fill-opacity=".045"
+                    stroke="url(#hvGradient)" stroke-width="2"/>
+
+              <path d="M140 119L158 140L140 161L122 140Z"
+                    fill="#c5f58b" fill-opacity=".13"
+                    stroke="#c5f58b" stroke-opacity=".7" stroke-width="1"/>
+
+              <path d="M140 125L153 140L140 155L127 140Z"
+                    fill="url(#hvGradient)" opacity=".8"/>
+
+              <circle cx="140" cy="140" r="5" fill="#d5ffad"/>
+              <circle cx="140" cy="140" r="12" fill="#c5f58b"
+                      opacity=".35" filter="url(#hvBlur)"/>
+
+              <g fill="#c5f58b">
+                <circle cx="140" cy="61" r="2.5"/>
+                <circle cx="208" cy="100" r="2"/>
+                <circle cx="208" cy="180" r="2.5"/>
+                <circle cx="140" cy="219" r="2"/>
+                <circle cx="72" cy="180" r="2.5"/>
+                <circle cx="72" cy="100" r="2"/>
+              </g>
+            </svg>
+
+            <span class="hv-hex-coordinate hv-coord-top">X: 02 / Y: 06</span>
+            <span class="hv-hex-coordinate hv-coord-bottom">IDENTITY CORE</span>
+          </div>
+
+          <div class="hv-identity-name">HALVITA</div>
+          <div class="hv-identity-subtitle">INDEPENDENT RESEARCH LAB</div>
+
+          <div class="hv-identity-divider"></div>
+
+          <p class="hv-identity-description">
+            Исследование архитектур цифровых субъектов,
+            памяти, идентичности и взаимодействия.
+          </p>
+
+          <div class="hv-link-section">
+            <div class="hv-section-heading">
+              <span>01</span>
+              <b>PUBLIC PRESENCE</b>
+              <i></i>
+            </div>
+
+            <a class="hv-project-link" href="https://www.youtube.com/@HALVITA"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">MEDIA</span>
+              <span class="hv-link-name">YouTube / HALVITA</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link" href="https://habr.com/ru/users/HALVITA/"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">TECH</span>
+              <span class="hv-link-name">Habr / HALVITA</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link" href="https://vc.ru/id6175603"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">ARTICLES</span>
+              <span class="hv-link-name">vc.ru / HALVITA</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="hv-link-section">
+            <div class="hv-section-heading">
+              <span>02</span>
+              <b>CORE RESEARCH</b>
+              <i></i>
+            </div>
+
+            <a class="hv-project-link hv-core-project"
+               href="https://github.com/HALVITA20/VITA-NPS11"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">NPC / AI</span>
+              <span class="hv-link-name">VITA-NPS11</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link hv-core-project"
+               href="https://github.com/HALVITA20/UROBOROS"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">MEMORY</span>
+              <span class="hv-link-name">UROBOROS</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link hv-core-project"
+               href="https://github.com/HALVITA20/Technopsychology-of-AI"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">RESEARCH</span>
+              <span class="hv-link-name">TECHNOPSYCHOLOGY</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="hv-link-section">
+            <div class="hv-section-heading">
+              <span>03</span>
+              <b>PROJECT ECOSYSTEM</b>
+              <i></i>
+            </div>
+
+            <a class="hv-project-link"
+               href="https://github.com/HALVITA20/MIRROR_VORTEX_2.0"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">PROJECT</span>
+              <span class="hv-link-name">MIRROR VORTEX 2.0</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link"
+               href="https://github.com/HALVITA20/halvita-ark"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">PROJECT</span>
+              <span class="hv-link-name">HALVITA ARK</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-project-link"
+               href="https://github.com/HALVITA20/REFLECTED-SUBJECTS"
+               target="_blank" rel="noopener noreferrer">
+              <span class="hv-link-type">PROJECT</span>
+              <span class="hv-link-name">REFLECTED SUBJECTS</span>
+              <span class="hv-project-arrow">↗</span>
+            </a>
+
+            <a class="hv-all-projects"
+               href="https://github.com/HALVITA20"
+               target="_blank" rel="noopener noreferrer">
+              <span>OPEN FULL GITHUB REPOSITORY INDEX</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="hv-identity-footer">
+            <span>HALVITA20</span>
+            <span>INDEPENDENT RESEARCH</span>
+          </div>
+        </aside>
+
+        <div class="hv-hero-content">
+          <div class="hv-hero-overline">
+            <span class="hv-live-mark"></span>
+            <span class="eyebrow">LOCAL EXPERIMENTAL ENVIRONMENT</span>
+            <span class="hv-overline-code">AX / 02</span>
+          </div>
+
+          <div class="hv-title-kicker">ARCHITECTURE FOR DIGITAL SUBJECTS</div>
+          <h1>SUBJECT LAB<span> / 02</span></h1>
+
+          <p class="hv-hero-description">
+            Создавай субъектов. Настраивай инструкции.
+            Сохраняй опыт и память. Сравнивай поведение
+            на одинаковых испытаниях.
+          </p>
+
+          <div class="hv-hero-meta">
+            <div class="hv-meta-item">
+              <span class="hv-meta-index">01</span>
+              <span class="hv-meta-label">PERSISTENCE</span>
+              <b>SQLITE STORAGE</b>
+            </div>
+            <div class="hv-meta-item">
+              <span class="hv-meta-index">02</span>
+              <span class="hv-meta-label">INFERENCE</span>
+              <b>OLLAMA LOCAL MODEL</b>
+            </div>
+            <div class="hv-meta-item">
+              <span class="hv-meta-index">03</span>
+              <span class="hv-meta-label">OBSERVABILITY</span>
+              <b>VISIBLE TRACE</b>
+            </div>
+          </div>
+
+          <div class="hv-hud">
+            <div class="hv-hud-header">
+              <span>RESEARCH SYSTEM MAP</span>
+              <span>FUNCTIONAL DOMAINS</span>
+            </div>
+
+            <div class="hv-hud-grid">
+              <div class="hv-hud-cell">
+                <span class="hv-hud-code">SUB / 01</span>
+                <b>SUBJECT ID</b>
+                <small>Профили и индивидуальные инструкции</small>
+              </div>
+              <div class="hv-hud-cell">
+                <span class="hv-hud-code">MEM / 02</span>
+                <b>MEMORY LAYER</b>
+                <small>События, опыт и сохранённая память</small>
+              </div>
+              <div class="hv-hud-cell">
+                <span class="hv-hud-code">PRM / 03</span>
+                <b>PROMPT REVISION</b>
+                <small>Версии системных инструкций</small>
+              </div>
+              <div class="hv-hud-cell">
+                <span class="hv-hud-code">TRC / 04</span>
+                <b>DECISION TRACE</b>
+                <small>История и проверка результатов</small>
+              </div>
+            </div>
+
+            <div class="hv-hud-footer">
+              <span>LOCAL-FIRST ARCHITECTURE</span>
+              <span>SUBJECTS / MEMORY / EXPERIMENTS</span>
+            </div>
+          </div>
+
+          <div class="hv-hero-bottomline">
+            <span>AXIOM-NODE</span>
+            <span>SUBJECT MANAGEMENT ENVIRONMENT</span>
+            <span>02 — RESEARCH INTERFACE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- END HALVITA IDENTITY / SUBJECT LAB HERO v2 -->
+
+    <nav class="tabs" aria-label="Разделы лаборатории">
+      <button class="tab active" data-tab="subjects">01 / Субъекты</button>
+      <button class="tab" data-tab="prompt">02 / Prompt Studio</button>
+      <button class="tab" data-tab="memory">03 / Опыт и память</button>
+      <button class="tab" data-tab="arena">04 / Arena</button>
+      <button class="tab" data-tab="history">05 / История</button>
+      <a class="tab" href="/chat">06 / HALVITA Chat ↗</a>
+    </nav>
+
+    <!-- =========================================================
+         HALVITA MATRIX FIELD v1.0
+         Visual/navigation layer. Existing application panels remain unchanged.
+         ========================================================= -->
+    <section class="hv-matrix-deck" aria-labelledby="hvMatrixTitle">
+      <div class="hv-matrix-heading">
+        <div class="hv-matrix-heading-copy">
+          <div class="eyebrow">AXIOM / SYSTEM TOPOLOGY · FIELD 02</div>
+          <h2 id="hvMatrixTitle">ПОЛЕ СИСТЕМЫ</h2>
+          <p>Карта рабочих контуров AXIOM-NODE. Выбери узел, чтобы перейти к соответствующему модулю.</p>
+        </div>
+        <div class="hv-matrix-clock" aria-label="Локальные дата и время устройства">
+          <span class="hv-matrix-clock-label">LOCAL SYSTEM TIME</span>
+          <time data-home-clock>--:--:--</time>
+          <span data-home-date>СИНХРОНИЗАЦИЯ…</span>
+        </div>
+      </div>
+
+      <div class="hv-matrix-layout">
+        <section class="hv-topology-panel" aria-label="Интерактивная карта модулей">
+          <div class="hv-panel-bar">
+            <span><i class="hv-panel-led"></i> MODULE CONNECTION MAP</span>
+            <span>SELECT NODE / OPEN MODULE</span>
+          </div>
+
+          <div class="hv-topology">
+            <svg class="hv-topology-lines" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="hvNodeFieldGlow">
+                  <stop offset="0" stop-color="#8ce8ec" stop-opacity=".32"/>
+                  <stop offset="1" stop-color="#8ce8ec" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <path class="hv-link-line" d="M500 260 L160 105 M500 260 L500 105 M500 260 L840 105 M500 260 L160 415 M500 260 L500 415 M500 260 L840 415"/>
+              <path class="hv-link-flow" d="M500 260 L160 105 M500 260 L500 105 M500 260 L840 105 M500 260 L160 415 M500 260 L500 415 M500 260 L840 415"/>
+              <circle class="hv-link-origin" cx="500" cy="260" r="58" fill="url(#hvNodeFieldGlow)"/>
+              <circle class="hv-link-point" cx="160" cy="105" r="4"/>
+              <circle class="hv-link-point" cx="500" cy="105" r="4"/>
+              <circle class="hv-link-point" cx="840" cy="105" r="4"/>
+              <circle class="hv-link-point" cx="160" cy="415" r="4"/>
+              <circle class="hv-link-point" cx="500" cy="415" r="4"/>
+              <circle class="hv-link-point" cx="840" cy="415" r="4"/>
+            </svg>
+
+            <button class="hv-topology-node hv-node-subject tab" type="button" data-tab="subjects">
+              <span class="hv-node-index">01 / ENTITY LAYER</span>
+              <strong>СУБЪЕКТЫ</strong>
+              <small>Профили · идентичность · состояние</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </button>
+
+            <button class="hv-topology-node hv-node-prompt tab" type="button" data-tab="prompt">
+              <span class="hv-node-index">02 / INSTRUCTION LAYER</span>
+              <strong>PROMPT STUDIO</strong>
+              <small>Инструкции · версии · сборка</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </button>
+
+            <button class="hv-topology-node hv-node-memory tab" type="button" data-tab="memory">
+              <span class="hv-node-index">03 / EXPERIENCE LAYER</span>
+              <strong>ОПЫТ И ПАМЯТЬ</strong>
+              <small>События · воспоминания · отношения</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </button>
+
+            <button class="hv-topology-node hv-node-arena tab" type="button" data-tab="arena">
+              <span class="hv-node-index">04 / EXPERIMENT LAYER</span>
+              <strong>ARENA</strong>
+              <small>Сравнение · кандидаты · результаты</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </button>
+
+            <button class="hv-topology-node hv-node-history tab" type="button" data-tab="history">
+              <span class="hv-node-index">05 / TRACE ARCHIVE</span>
+              <strong>ИСТОРИЯ</strong>
+              <small>Эксперименты · decision trace</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </button>
+
+            <a class="hv-topology-node hv-node-chat" href="/chat">
+              <span class="hv-node-index">06 / CONVERSATION LAYER</span>
+              <strong>HALVITA CHAT</strong>
+              <small>Диалог · MIRROR VORTEX CORE</small>
+              <span class="hv-node-port" aria-hidden="true"></span>
+            </a>
+
+            <div class="hv-core-node" aria-label="Центральный узел AXIOM-NODE">
+              <span class="hv-core-ring" aria-hidden="true"></span>
+              <span class="hv-core-index">ROOT / NODE 02</span>
+              <strong>AXIOM</strong>
+              <small>SUBJECT LAB</small>
+            </div>
+          </div>
+
+          <div class="hv-topology-foot">
+            <span>NODE MAP / NAVIGATION GRAPH</span>
+            <span>SUBJECT → CONTEXT → INFERENCE → TRACE</span>
+          </div>
+        </section>
+
+        <aside class="hv-readout-panel" aria-label="Показатели локальной системы">
+          <div class="hv-panel-bar">
+            <span><i class="hv-panel-led" data-home-led></i> SYSTEM READOUT</span>
+            <span class="hv-readonly-mark">READ-ONLY</span>
+          </div>
+
+          <div class="hv-readout-state">
+            <div>
+              <span class="hv-readout-label">LOCAL NODE LINK</span>
+              <strong data-home-state>ПРОВЕРКА…</strong>
+            </div>
+            <span class="hv-readout-pulse" aria-hidden="true"></span>
+          </div>
+
+          <div class="hv-readout-grid">
+            <div class="hv-readout-cell hv-readout-wide">
+              <span>RUNTIME ENDPOINT</span>
+              <strong data-home-endpoint>—</strong>
+            </div>
+            <div class="hv-readout-cell hv-readout-wide">
+              <span>CONFIGURED MODEL</span>
+              <strong data-home-model>—</strong>
+            </div>
+            <div class="hv-readout-cell">
+              <span>ACTIVE SUBJECTS</span>
+              <strong data-home-subjects>—</strong>
+            </div>
+            <div class="hv-readout-cell">
+              <span>ACTIVE SESSIONS</span>
+              <strong data-home-sessions>—</strong>
+            </div>
+            <div class="hv-readout-cell">
+              <span>TRACE EVENTS</span>
+              <strong data-home-traces>—</strong>
+            </div>
+            <div class="hv-readout-cell">
+              <span>SERVER UPTIME</span>
+              <strong data-home-uptime>—</strong>
+            </div>
+          </div>
+
+          <div class="hv-readout-footnote">
+            <span class="hv-footnote-mark">◇</span>
+            <span>Показаны только фактические метаданные API. Содержимое сообщений и памяти здесь не раскрывается.</span>
+          </div>
+
+          <a class="hv-chat-launch" href="/chat">
+            <span>OPEN HALVITA CHAT</span>
+            <small>MIRROR VORTEX CORE / READ-ONLY OBSERVER</small>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </aside>
+      </div>
+
+      <div class="hv-matrix-bottomline">
+        <span>HALVITA / SYSTEM FIELD 02</span>
+        <span>LOCAL-FIRST · SQLITE · OLLAMA · MIRROR TRACE</span>
+        <button type="button" class="hv-create-shortcut" data-home-action="new-subject">
+          <span>＋</span> СОЗДАТЬ СУБЪЕКТА
+        </button>
+      </div>
+    </section>
+    <!-- END HALVITA MATRIX FIELD v1.0 -->
+
+    <main>
+      <section class="panel active" id="panel-subjects">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">SUBJECT MANAGER</div>
+            <h2>Мои субъекты</h2>
+            <p>Каждый профиль хранится отдельно и имеет собственную версию инструкций.</p>
+          </div>
+          <button class="primary" id="newSubjectBtn">＋ СОЗДАТЬ СУБЪЕКТА</button>
+        </div>
+
+        <div id="subjectGrid" class="subject-grid"></div>
+
+        <div id="subjectEditor" class="editor card hidden">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow" id="editorMode">NEW PROFILE</div>
+              <h3 id="editorTitle">Новый субъект</h3>
+            </div>
+            <button class="quiet" id="closeEditor">ЗАКРЫТЬ ×</button>
+          </div>
+
+          <form id="subjectForm" class="form-grid">
+            <label>Имя субъекта<input name="name" maxlength="80" required placeholder="Например, MIRA"></label>
+            <label>Роль<input name="role" maxlength="180" placeholder="Социальный аналитик"></label>
+            <label class="wide">Краткое описание<textarea name="description" rows="2" maxlength="1200"></textarea></label>
+            <label class="wide">Личность / характер<textarea name="personality" rows="3" maxlength="4000" placeholder="Наблюдательный, осторожный, склонный проверять предположения…"></textarea></label>
+            <label>Принципы<small>Одна строка — один принцип</small><textarea name="principles" rows="5" placeholder="Честность важнее удобства&#10;Проверяй аргументы"></textarea></label>
+            <label>Границы<small>Одна строка — одно ограничение</small><textarea name="boundaries" rows="5" placeholder="Не выдумывай факты&#10;Признавай нехватку данных"></textarea></label>
+            <label class="wide">Стиль общения<textarea name="style" rows="2" maxlength="2000"></textarea></label>
+            <label class="wide">Биография / исходный контекст<textarea name="biography" rows="4" maxlength="8000" placeholder="Что субъекту задано знать о своём происхождении и прошлом."></textarea></label>
+            <label class="wide">Цели<small>Одна строка — одна цель</small><textarea name="goals" rows="2" placeholder="Анализировать информацию"></textarea></label>
+            <div class="wide form-actions">
+              <button class="primary" type="submit">СОХРАНИТЬ ПРОФИЛЬ</button>
+              <button class="secondary" type="button" id="cancelEditor">ОТМЕНА</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-prompt">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PROMPT STUDIO</div>
+            <h2>Системные инструкции</h2>
+            <p>Выбери субъекта, редактируй его инструкции и сохраняй версии.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label>Субъект<select id="promptSubject"></select></label>
+          <button class="secondary" id="showPromptBtn">ПОКАЗАТЬ СОБРАННЫЙ PROMPT</button>
+        </div>
+        <label class="field-label">Пользовательский системный промпт<textarea id="systemPrompt" rows="13" maxlength="12000" placeholder="Здесь задаются дополнительные инструкции конкретного субъекта…"></textarea></label>
+        <div class="form-actions">
+          <button class="primary" id="savePromptBtn">СОХРАНИТЬ НОВУЮ ВЕРСИЮ</button>
+          <span id="promptRevision" class="muted"></span>
+        </div>
+        <div id="assembledPrompt" class="code-panel hidden"></div>
+        <div class="subhead"><h3>История версий</h3></div>
+        <div id="promptVersions" class="version-list"></div>
+      </section>
+
+      <section class="panel" id="panel-memory">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">EXPERIENCE & MEMORY</div>
+            <h2>Опыт и память</h2>
+            <p>События, воспоминания и текущее состояние — разные сущности с отдельным хранением.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label>Субъект<select id="memorySubject"></select></label>
+        </div>
+
+        <div class="two-col">
+          <form id="experienceForm" class="card stack">
+            <h3>＋ Записать событие</h3>
+            <label>Тип события<input name="eventType" value="observation" maxlength="60"></label>
+            <label>Заголовок<input name="title" required maxlength="180"></label>
+            <label>Содержание<textarea name="content" rows="4" required maxlength="8000"></textarea></label>
+            <button class="primary" type="submit">СОХРАНИТЬ СОБЫТИЕ</button>
+          </form>
+
+          <form id="memoryForm" class="card stack">
+            <h3>＋ Добавить память</h3>
+            <label>Тип памяти<input name="type" value="note" maxlength="60"></label>
+            <label>Содержание<textarea name="content" rows="4" required maxlength="5000"></textarea></label>
+            <div class="form-grid compact">
+              <label>Уверенность (0–1)<input name="confidence" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+              <label>Важность (1–5)<input name="importance" type="number" min="1" max="5" step="1" value="3"></label>
+            </div>
+            <button class="primary" type="submit">СОХРАНИТЬ ПАМЯТЬ</button>
+          </form>
+        </div>
+
+        <div class="two-col lists">
+          <div>
+            <div class="subhead"><h3>Журнал событий</h3></div>
+            <div id="experienceList" class="record-list"></div>
+          </div>
+          <div>
+            <div class="subhead"><h3>Хранилище памяти</h3></div>
+            <div id="memoryList" class="record-list"></div>
+          </div>
+        </div>
+
+        <div class="card stack state-editor">
+          <div>
+            <h3>Текущее состояние</h3>
+            <p class="muted">Редактируемый JSON-объект. Значения не считаются реальными эмоциями или измерениями психики.</p>
+          </div>
+          <textarea id="stateJson" rows="5" spellcheck="false">{}</textarea>
+          <button class="secondary" id="saveStateBtn">СОХРАНИТЬ СОСТОЯНИЕ</button>
+        </div>
+
+        <div class="two-col state-editor">
+          <form id="relationshipForm" class="card stack">
+            <h3>＋ Отношение к субъекту</h3>
+            <label>Другой субъект<select name="targetSubjectId" id="relationshipTarget"></select></label>
+            <label>Тип отношения<input name="type" maxlength="80" value="acquaintance"></label>
+            <label>Описание<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+            <label>Уровень доверия (0–1)<input name="trust" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+            <button class="secondary" type="submit">СОХРАНИТЬ ОТНОШЕНИЕ</button>
+          </form>
+          <div>
+            <div class="subhead"><h3>Отношения</h3></div>
+            <div id="relationshipList" class="record-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-arena">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">EXPERIMENT ARENA</div>
+            <h2>Сравнение субъектов</h2>
+            <p>Одно задание. Несколько субъектов. Отдельные кандидаты и сохранённый trace.</p>
+          </div>
+        </div>
+
+        <form id="experimentForm" class="card stack">
+          <label>Название эксперимента<input name="title" maxlength="160" placeholder="Например, проверка реакции на противоречие"></label>
+          <label>Задание для субъектов<textarea name="prompt" rows="5" maxlength="6000" required placeholder="Одинаковый текст задания для каждого выбранного субъекта…"></textarea></label>
+          <div>
+            <div class="field-label">Участники</div>
+            <div id="arenaSubjects" class="check-grid"></div>
+          </div>
+          <label>Кандидатов на каждого субъекта
+            <select name="candidatesPerSubject">
+              <option value="1">1 — быстрый запуск</option>
+              <option value="2">2 — сравнение</option>
+              <option value="3" selected>3 — полный набор A / B / C</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="primary" type="submit" id="runExperimentBtn">ЗАПУСТИТЬ ЭКСПЕРИМЕНТ ↗</button>
+            <span class="muted">Генерация выполняется последовательно, чтобы не перегружать локальную модель.</span>
+          </div>
+        </form>
+        <div id="experimentResult" class="experiment-results hidden"></div>
+      </section>
+
+      <section class="panel" id="panel-history">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">EXPERIMENT ARCHIVE</div>
+            <h2>История испытаний</h2>
+            <p>Сохранённые запуски можно открыть повторно и проверить decision trace.</p>
+          </div>
+          <button class="secondary" id="refreshHistory">ОБНОВИТЬ</button>
+        </div>
+        <div id="experimentHistory" class="record-list"></div>
+        <div id="historyDetail" class="experiment-results hidden"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>AXIOM-NODE 2.0 / OPEN EXPERIMENTAL PROTOTYPE</span>
+      <span>LOCAL-FIRST · SQLITE · VISIBLE TRACE</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

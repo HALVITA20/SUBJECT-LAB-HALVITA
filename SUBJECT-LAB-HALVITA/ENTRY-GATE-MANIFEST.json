@@ -1,0 +1,33 @@
+{
+  "name": "AXIOM-HALVITA-RESONANCE-ENTRY-GATE-UPGRADE",
+  "version": "1.0.0",
+  "target": "AXIOM-NODE 2.0.0-alpha.1 + MIRROR VORTEX CORE 1.0",
+  "scope": "English acknowledgement gate before access to the local AXIOM laboratory",
+  "replaces": [
+    "server.js",
+    "package.json"
+  ],
+  "adds": [
+    "public/entry.html",
+    "public/entry.css",
+    "public/entry.js",
+    "public/entry-guard.js",
+    "src/entry-gate.js",
+    "test/entry-gate.test.js",
+    "README-ENTRY-GATE-RU.md"
+  ],
+  "database": "Additive SQLite table entry_consent_events; existing tables and records preserved",
+  "auth_model": "One-time server-side acknowledgement challenge; not identity authentication or a liability waiver",
+  "access_matrix": "Not included",
+  "sha256_files": {
+    "server.js": "80db0451d6ab152dcc85f0e9bc94b2485137e65f6fcb73b48a3c8a8dd9d50b2d",
+    "package.json": "eb1251e632bb22bbd23e51d8eb425a182db69346e0f121c17cd6a660ea7149bc",
+    "public/entry.html": "bb5061cec6c4578ffe1ebd132a8e331ab00f27fef03cad167853c5682227705f",
+    "public/entry.css": "40cba4803460ad4c25186045a141623bd7cee69e9aedf6ac63b6e9e23913bd7e",
+    "public/entry.js": "780e06c798a798276f128804a8b5e1fe768d6b7c8c7cc768aa023e6352b010f8",
+    "public/entry-guard.js": "2ecfe17a9667c6de1f97cf43d8d8e67811b80a2f06ae8a654ae70879184634a5",
+    "src/entry-gate.js": "fe74203a69c1b859edda82484a88bdf291ce50b7be98881b52d413374eacc228",
+    "test/entry-gate.test.js": "3ec67d43a46a10a3e447f0b07c3b661ba9e1bf90ab0248d5b2256f64135cb0b4",
+    "README-ENTRY-GATE-RU.md": "6dec085897b05c1495957238432bcfc5c3a321fa6228bcb1828823391a950a14"
+  }
+}
