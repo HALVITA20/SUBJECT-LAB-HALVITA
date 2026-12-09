@@ -1,7 +1,13 @@
-[README.md](https://github.com/user-attachments/files/36112449/README.md)
+
 # SUBJECT LAB — HALVITA
 
 **Публичный исследовательский репозиторий HALVITA для изучения цифровых субъектов, профилей поведения, памяти, опыта, состояния, отношений и взаимодействия с локальными языковыми моделями.**
+
+
+<img width="1672" height="941" alt="HALVITA LAB" src="https://github.com/user-attachments/assets/9a1561bc-9377-4bb9-b6d7-21c108dcb8fd" />
+
+
+
 
 [Репозиторий](https://github.com/HALVITA20/SUBJECT-LAB-HALVITA) · [Профиль HALVITA](https://github.com/HALVITA20) · [Сайт](https://halvita.ru) · [LLM-навигация](llms.txt) · [Расширенный материал для LLM](llms-full.txt) · [Цитирование](CITATION.cff)
 
