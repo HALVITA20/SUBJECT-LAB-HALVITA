@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  Если вы используете SUBJECT LAB — HALVITA в исследовании, публикации,
+  программном проекте или техническом анализе, пожалуйста, цитируйте эту
+  работу с указанием конкретной версии или commit SHA.
+title: "SUBJECT LAB — HALVITA"
+version: "2.0.0-alpha.1"
+type: software
+abstract: >-
+  Публичная исследовательская программная сборка HALVITA на основе архитектуры
+  AXIOM-NODE 2.0. Предназначена для локального исследования структурированных
+  профилей цифровых субъектов, хранения опыта и памяти, состояния и отношений,
+  формирования контекста для больших языковых моделей, сравнительных
+  экспериментов и трассировки событий. Проект является исследовательским
+  прототипом и не заявляет о доказательстве сознания или субъективного опыта
+  языковых моделей.
+authors:
+  - family-names: "Хальвита"
+    given-names: "Евгений Александрович"
+    alias: "HALVITA"
+    orcid: "https://orcid.org/0009-0007-5518-7801"
+repository-code: "https://github.com/HALVITA20/SUBJECT-LAB-HALVITA"
+url: "https://github.com/HALVITA20/SUBJECT-LAB-HALVITA"
+keywords:
+  - "HALVITA"
+  - "SUBJECT LAB"
+  - "AXIOM-NODE"
+  - "large language models"
+  - "digital characters"
+  - "subject profiles"
+  - "SQLite"
+  - "Ollama"
+  - "research software"
