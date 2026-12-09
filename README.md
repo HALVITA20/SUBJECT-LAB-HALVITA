@@ -1,3 +1,5 @@
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--5518--7801-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0007-5518-7801)
+
 
 # SUBJECT LAB — HALVITA
 
@@ -6,8 +8,14 @@
 
 <img width="1672" height="941" alt="HALVITA LAB" src="https://github.com/user-attachments/assets/9a1561bc-9377-4bb9-b6d7-21c108dcb8fd" />
 
+---
+
+
 
 [![Скачать весь репозиторий](https://img.shields.io/badge/СКАЧАТЬ-ПОЛНЫЙ_РЕПОЗИТОРИЙ-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HALVITA20/SUBJECT-LAB-HALVITA/archive/refs/heads/main.zip)
+
+
+---
 
 [Репозиторий](https://github.com/HALVITA20/SUBJECT-LAB-HALVITA) · [Профиль HALVITA](https://github.com/HALVITA20) · [Сайт](https://halvita.ru) · [LLM-навигация](llms.txt) · [Расширенный материал для LLM](llms-full.txt) · [Цитирование](CITATION.cff)
 
